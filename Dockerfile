@@ -3,7 +3,8 @@ FROM php:8.3-apache
 # pdo_sqlite, fileinfo, iconv, mbstring ship with the official image; add MySQL support
 # so the same image also works against an external MySQL database.
 RUN docker-php-ext-install pdo_mysql \
-    && a2enmod rewrite headers \
+    && a2dismod mpm_event mpm_worker >/dev/null 2>&1 || true \
+    && a2enmod mpm_prefork rewrite headers \
     && echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
     && a2enconf servername
 

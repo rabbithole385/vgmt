@@ -62,24 +62,16 @@ try {
         say('Database already set up.');
     }
 
-    // ---- 2. Admin account setup / password guarantee ----
-    $user = trim((string)getenv('ADMIN_USERNAME')) ?: 'admin';
-    $pass = (string)getenv('ADMIN_PASSWORD') ?: 'AdminPassword2026!';
-    $email = (defined('ADMIN_EMAIL') && ADMIN_EMAIL !== 'admin@example.com') ? ADMIN_EMAIL : 'admin@vmgtbookings.com';
+    // ---- 2. First admin (created only when no admin accounts exist yet) ----
+    $adminCount = (int)$pdo->query('SELECT COUNT(*) AS c FROM admins')->fetch()['c'];
+    if ($adminCount === 0) {
+        $user = trim((string)getenv('ADMIN_USERNAME')) ?: 'admin';
+        $pass = (string)getenv('ADMIN_PASSWORD') ?: 'AdminPassword2026!';
+        $email = (defined('ADMIN_EMAIL') && ADMIN_EMAIL !== 'admin@example.com') ? ADMIN_EMAIL : 'admin@vmgtbookings.com';
 
-    $stmt = $pdo->prepare('SELECT id FROM admins WHERE username = :u LIMIT 1');
-    $stmt->execute(['u' => $user]);
-    $admin = $stmt->fetch();
-
-    if ($admin) {
-        $up = $pdo->prepare('UPDATE admins SET password_hash = :p, status = "active", role = "super_admin" WHERE id = :id');
-        $up->execute([
-            'p' => password_hash($pass, PASSWORD_BCRYPT),
-            'id' => $admin['id']
-        ]);
-        say("Admin '$user' password set to configured password.");
-    } else {
-        $ins = $pdo->prepare('INSERT INTO admins (name, username, email, password_hash, role, status) VALUES (:n, :u, :e, :p, "super_admin", "active")');
+        $ins = $pdo->prepare(
+            'INSERT INTO admins (name, username, email, password_hash, role, status) VALUES (:n, :u, :e, :p, "super_admin", "active")'
+        );
         $ins->execute([
             'n' => 'Administrator',
             'u' => $user,
@@ -87,6 +79,8 @@ try {
             'p' => password_hash($pass, PASSWORD_BCRYPT)
         ]);
         say("Super admin '$user' created successfully.");
+    } else {
+        say("Admin accounts present ($adminCount).");
     }
 } catch (Throwable $e) {
     fwrite(STDERR, '[bootstrap] FAILED: ' . $e->getMessage() . PHP_EOL);

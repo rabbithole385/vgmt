@@ -46,6 +46,9 @@ cat > /etc/apache2/sites-available/000-default.conf <<APACHE
 </VirtualHost>
 APACHE
 
+# Ensure only a single Apache MPM (prefork, required by mod_php) is active
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* 2>/dev/null || true
+
 # Bootstrap as the web user so the SQLite file is owned correctly.
 runuser -u www-data -- env BOOTSTRAP_SQL_DIR="$BOOTSTRAP_SQL_DIR" APP_ROOT="${APP_ROOT:-/var/www/html}" php /opt/vmgt/bin/bootstrap.php
 
