@@ -213,7 +213,7 @@ require __DIR__ . '/includes/templates/header.php';
                     <label>Location / Destination
                         <input type="text" name="event_location"
                                value="<?= $selectedVacation ? e($selectedVacation['destination']) : '' ?>"
-                               placeholder="e.g. Maldives, Zermatt, London, New York, Lagos, Dubai">
+                               placeholder="e.g. Maldives, Zermatt, London, New York, Los Angeles, Dubai">
                     </label>
                 </div>
                 <div class="wizard-actions">
@@ -234,7 +234,7 @@ require __DIR__ . '/includes/templates/header.php';
                 </div>
                 <div class="form-row-group">
                     <label>Phone / WhatsApp Number
-                        <input type="tel" name="phone" placeholder="+1 ... or +234 ...">
+                        <input type="tel" name="phone" placeholder="+1 (310) 000-0000">
                     </label>
                     <label>Organization / VIP Representative
                         <input type="text" name="organization" placeholder="Company, agency, or private principal">

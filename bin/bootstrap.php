@@ -62,6 +62,10 @@ try {
         say('Database already set up.');
     }
 
+    // Replace legacy default contact placeholders if untouched
+    $pdo->exec("UPDATE site_settings SET setting_value = 'Los Angeles, CA, USA' WHERE setting_key = 'contact_address' AND setting_value = 'Abuja, Nigeria'");
+    $pdo->exec("UPDATE site_settings SET setting_value = '+1 (310) 000-0000' WHERE setting_key = 'contact_phone' AND setting_value = '+234 800 000 0000'");
+
     // ---- 2. First admin (created only when no admin accounts exist yet) ----
     $adminCount = (int)$pdo->query('SELECT COUNT(*) AS c FROM admins')->fetch()['c'];
     if ($adminCount === 0) {

@@ -20,8 +20,8 @@
     <div class="container footer-inner">
         <div class="footer-col">
             <img src="/assets/images/logo_white.png" alt="<?= e($siteName) ?>" height="38" style="margin-bottom: 16px;">
-            <p><?= e(get_setting('contact_address', 'Abuja, Nigeria & Worldwide Concierge')) ?></p>
-            <p><?= e(get_setting('contact_email', 'vip@vmgtbookings.com')) ?><br><?= e(get_setting('contact_phone', '+234 800 000 0000')) ?></p>
+            <p><?= e(get_setting('contact_address', 'Los Angeles, CA, USA & Worldwide Concierge')) ?></p>
+            <p><?= e(get_setting('contact_email', 'vip@vmgtbookings.com')) ?><br><?= e(get_setting('contact_phone', '+1 (310) 000-0000')) ?></p>
         </div>
         <div class="footer-col">
             <h4>Concierge Services</h4>

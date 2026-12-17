@@ -27,7 +27,7 @@ ENV APP_ROOT=/var/www/html \
     BOOTSTRAP_SQL_DIR=/opt/vmgt/sql \
     DB_DRIVER=sqlite \
     DATA_DIR=/var/data \
-    TZ=Africa/Lagos
+    TZ=America/New_York
 
 EXPOSE 10000
 CMD ["/opt/vmgt/docker/entrypoint.sh"]

@@ -70,7 +70,7 @@ if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_NONE) {
 // ---- Error display (turn OFF on live production) ----
 error_reporting(E_ALL);
 ini_set('display_errors', env_val('APP_DEBUG', '0') === '1' ? '1' : '0');
-date_default_timezone_set('Africa/Lagos');
+date_default_timezone_set('America/New_York');
 
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
